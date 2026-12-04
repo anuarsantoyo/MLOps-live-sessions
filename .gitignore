@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Course demo artifacts (never commit)
+work/
+data/
+*.db
+*.joblib
+*.pt
