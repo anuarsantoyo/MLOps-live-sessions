@@ -1,0 +1,71 @@
+# Class 1 — Reproducibility: making a run provable and recreatable
+
+## The skill
+
+Turn a trained model + a number into a run you can prove and recreate. A model file and
+an accuracy are not a result; a result is the model plus a record of everything that
+produced it, cross-referenced by hashes.
+
+## The demo
+
+This folder is a tiny project that trains the Fashion-MNIST CNN and writes a complete,
+provable run. Run it, inspect the run, then tamper with it and watch verification fail.
+
+## How to run
+
+    python scripts/train.py --config configs/baseline.json --output work/runs/baseline
+    python scripts/verify.py work/runs/baseline
+
+Run from this folder (the project root). The first run downloads Fashion-MNIST into data/.
+
+## What a run contains (work/runs/baseline/)
+
+    config.json        a copy of the settings that were used
+    dataset.json       the fixed, seeded train/val split
+    environment.json   the library versions at run time
+    source.zip         a snapshot of the exact code that ran
+    model.pt           the trained weights
+    metrics.json       {"accuracy": 0.89}
+    run.json           the receipt: a hash of every file above + the score
+
+## The teaching beats
+
+1. The failure mode — model.pt + "89%" tell you nothing. Ask: which data, which settings,
+   which code? No answer, because none of it was recorded.
+
+2. Config vs code — the settings live in configs/baseline.json, not in the script. Change
+   epochs in the config, not in train.py. The run copies config.json so the settings used
+   are always known.
+
+3. The seed — same seed, same result. Run the same command twice into two folders and show
+   the model_sha256 is identical. Without the seed, nothing is pinned.
+
+4. The fixed split — dataset.json holds the seeded train/val indices. The data hash is the
+   hash of this split. Change the split and the hash changes.
+
+5. The source snapshot — source.zip is the exact code that ran. "Which code produced this
+   model" becomes answerable.
+
+6. The environment — environment.json records the versions actually installed. Pin them in
+   requirements.txt; record what was actually there at run time.
+
+7. The receipt — run.json cross-references every hash. The deliverable: "this model = this
+   data + this config + this code + this environment."
+
+8. Atomic write — everything is written to a temp dir, then renamed in one step. A run is
+   fully there or not there — never half-written.
+
+9. Verify — scripts/verify.py re-hashes every file and compares to the receipt. Tamper with
+   model.pt (or edit config.json) and run it again: it reports MISMATCH.
+
+## The moments to land
+
+- Run twice -> identical model_sha256 (the seed works).
+- Tamper with one file -> verify.py catches it (the receipt works).
+- The receipt is the answer to "what actually produced this model?"
+
+## The bridge to Class 2
+
+MLflow stores exactly these fields — config as params, scores as metrics, hashes as tags,
+the model as an artifact — behind a run_id and a UI. By the time you open MLflow next
+class, you already know every field, because you wrote them by hand here.
