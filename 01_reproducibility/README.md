@@ -83,6 +83,23 @@ Gotchas worth telling the class (and why the code uses yaml.safe_load):
 9. Verify — scripts/verify.py re-hashes every file and compares to the receipt. Tamper with
    model.pt (or edit config.json) and run it again: it reports MISMATCH.
 
+## The 90-minute flow
+
+Rough timings for a live session. Runs take ~1 minute each; the explaining fills the time.
+
+- 10 min — opening: the failure mode. "model.pt + 89.6% — is that a result?" Hook the problem.
+- 15 min — config vs code + YAML. The structure, why settings live in a yaml, the YAML gotchas.
+- 10 min — the seed / determinism. Run twice, show identical model_sha256.
+- 10 min — data + split. dataset.json, the seeded split, why fixed, why hashed.
+- 10 min — code + environment. Unzip source.zip, open environment.json.
+- 15 min — the receipt. run.json field by field, what each hash proves.
+- 5 min — atomic write. Temp + rename; never half-written.
+- 10 min — verify + tamper. RUN VALID, then corrupt model.pt -> MISMATCH.
+- 5 min — wrap + bridge. The mental model, then "MLflow records all of this for you."
+
+Tip: pre-run one baseline run before class so you have a finished run to inspect, and talk
+over the ~1 minute each live training takes.
+
 ## The moments to land
 
 - Run twice -> identical model_sha256 (the seed works).
