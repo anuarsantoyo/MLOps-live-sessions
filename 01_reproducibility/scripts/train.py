@@ -5,6 +5,7 @@ import json
 import shutil
 import sys
 import tempfile
+import yaml
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
@@ -76,7 +77,7 @@ def main() -> None:
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
 
-    config = json.loads(Path(args.config).read_text())
+    config = yaml.safe_load(Path(args.config).read_text())
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     if output.exists():

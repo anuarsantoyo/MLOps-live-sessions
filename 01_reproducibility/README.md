@@ -13,10 +13,35 @@ provable run. Run it, inspect the run, then tamper with it and watch verificatio
 
 ## How to run
 
-    python scripts/train.py --config configs/baseline.json --output work/runs/baseline
+    python scripts/train.py --config configs/baseline.yaml --output work/runs/baseline
     python scripts/verify.py work/runs/baseline
 
 Run from this folder (the project root). The first run downloads Fashion-MNIST into data/.
+
+## The config format: YAML
+
+The config is a YAML file, not JSON. YAML ("YAML Ain't Markup Language") is the config
+format the ML world actually uses — Docker Compose, Kubernetes, CI/CD pipelines, MLflow,
+DVC and Hydra all read it.
+
+Why YAML for configs: human-readable (key: value, no braces), comments allowed with #,
+and nesting by indentation instead of brackets.
+
+Same data, JSON vs YAML:
+
+    JSON:  {"lr": 0.001, "epochs": 3, "batch_size": 64, "seed": 42}
+
+    YAML:
+        lr: 0.001
+        epochs: 3
+        batch_size: 64
+        seed: 42
+
+Gotchas worth telling the class (and why the code uses yaml.safe_load):
+
+- Indentation is meaningful — spaces, not tabs, and consistent depth.
+- Unquoted yes / no / on / off become booleans. `retry: yes` is True, not "yes".
+- yaml.load() can execute code; always use yaml.safe_load() for config files.
 
 ## What a run contains (work/runs/baseline/)
 
@@ -33,7 +58,7 @@ Run from this folder (the project root). The first run downloads Fashion-MNIST i
 1. The failure mode — model.pt + "89%" tell you nothing. Ask: which data, which settings,
    which code? No answer, because none of it was recorded.
 
-2. Config vs code — the settings live in configs/baseline.json, not in the script. Change
+2. Config vs code — the settings live in configs/baseline.yaml (a YAML file), not in the script. Change
    epochs in the config, not in train.py. The run copies config.json so the settings used
    are always known.
 
