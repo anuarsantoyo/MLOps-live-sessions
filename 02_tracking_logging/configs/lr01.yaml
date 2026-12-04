@@ -1,0 +1,5 @@
+# A second config, for the "several runs" demo.
+lr: 0.01
+epochs: 3
+batch_size: 64
+seed: 42

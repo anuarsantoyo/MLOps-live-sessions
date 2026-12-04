@@ -225,6 +225,7 @@ __marimo__/
 # Course demo artifacts (never commit)
 work/
 data/
+mlruns/
 *.db
 *.joblib
 *.pt

@@ -1,0 +1,5 @@
+# Hyperparameters for the Fashion-MNIST CNN.
+lr: 0.001
+epochs: 3
+batch_size: 64
+seed: 42
