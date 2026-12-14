@@ -1,0 +1,5 @@
+# Same recipe, higher learning rate.
+lr: 0.01
+epochs: 3
+batch_size: 64
+seed: 42
