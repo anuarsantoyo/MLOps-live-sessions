@@ -1,4 +1,6 @@
-"""Load Fashion-MNIST and build a fixed, seeded train/val split."""
+"""Load Fashion-MNIST, build a fixed seeded split, and hash the raw data."""
+import hashlib
+
 import numpy as np
 from torch.utils.data import Subset
 from torchvision import datasets, transforms
@@ -9,6 +11,14 @@ def load_data(root="data"):
     train = datasets.FashionMNIST(root=root, train=True, download=True, transform=transform)
     test = datasets.FashionMNIST(root=root, train=False, download=True, transform=transform)
     return train, test
+
+
+def data_sha256(dataset) -> str:
+    """SHA256 of the exact pixel bytes + labels: identity by content, not name."""
+    h = hashlib.sha256()
+    h.update(np.ascontiguousarray(dataset.data.numpy()).tobytes())
+    h.update(np.ascontiguousarray(dataset.targets.numpy()).tobytes())
+    return h.hexdigest()
 
 
 def build_split(seed, val_size=10000):

@@ -1,4 +1,4 @@
-"""The tiny CNN we train and make reproducible."""
+"""The tiny CNN we train and make reproducible (same architecture as Class 0)."""
 import torch.nn as nn
 
 
